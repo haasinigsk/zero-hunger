@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroHunger IoT — Modern Prototype</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lucide@latest/dist/umd/lucide.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <i data-lucide="sun" class="icon sun"></i>
+      <i data-lucide="moon" class="icon moon"></i>
+      <div class="theme-glow"></div>
+    </button>
+
+    <!-- Login Screen -->
+    <section id="screen-login" class="screen active">
+      <div class="card center-card glassmorphism">
+        <div class="logo">
+          <div class="plate neumorphism">🍽️</div>
+          <h1>ZeroHunger IoT</h1>
+        </div>
+        <h2>Smart Food Redistribution System</h2>
+        <p class="muted">Welcome back! Let's fight hunger together.</p>
+        <form class="form">
+          <input id="email" type="email" placeholder="Email" required aria-label="Email">
+          <input id="password" type="password" placeholder="Password" required aria-label="Password">
+          <select id="role" aria-label="Select role">
+            <option value="donor">Donor</option>
+            <option value="ngo">NGO</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button id="btn-login" class="btn primary neumorphism" type="submit">Login</button>
+        </form>
+        <p class="muted small">ZeroHunger IoT © 2025 — Prototype for Smart Food Redistribution System</p>
+      </div>
+    </section>
+
+    <!-- Donor Dashboard -->
+    <section id="screen-donor" class="screen">
+      <header class="header neumorphism">
+        <div>
+          <h3>Welcome back, <span id="donor-name">Arjun</span> 👋</h3>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-add" class="btn outlined neumorphism" aria-label="Add donation">
+            <i data-lucide="plus"></i> Add Donation
+          </button>
+        </div>
+      </header>
+      <main class="content">
+        <div id="donor-list" class="cards"></div>
+      </main>
+      <nav class="bottom-nav neumorphism">
+        <button class="nav-btn active" data-icon="home" aria-label="Home">
+          <i data-lucide="home"></i>
+        </button>
+        <button class="nav-btn" data-icon="bell" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+        </button>
+        <button class="nav-btn" data-icon="user" aria-label="Profile">
+          <i data-lucide="user"></i>
+        </button>
+      </nav>
+    </section>
+
+    <!-- NGO Dashboard -->
+    <section id="screen-ngo" class="screen">
+      <header class="header neumorphism">
+        <h3>Active Donations Nearby</h3>
+        <div></div>
+      </header>
+      <main class="content">
+        <div id="ngo-list" class="cards"></div>
+      </main>
+      <nav class="bottom-nav neumorphism">
+        <button class="nav-btn active" data-icon="home" aria-label="Home">
+          <i data-lucide="home"></i>
+        </button>
+        <button class="nav-btn" data-icon="bell" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+        </button>
+        <button class="nav-btn" data-icon="user" aria-label="Profile">
+          <i data-lucide="user"></i>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Volunteer Dashboard -->
+    <section id="screen-volunteer" class="screen">
+      <header class="header neumorphism">
+        <h3>Assigned Pickups</h3>
+        <div></div>
+      </header>
+      <main class="content">
+        <div id="vol-list" class="cards"></div>
+      </main>
+      <nav class="bottom-nav neumorphism">
+        <button class="nav-btn active" data-icon="home" aria-label="Home">
+          <i data-lucide="home"></i>
+        </button>
+        <button class="nav-btn" data-icon="bell" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+        </button>
+        <button class="nav-btn" data-icon="user" aria-label="Profile">
+          <i data-lucide="user"></i>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="screen-admin" class="screen">
+      <header class="header neumorphism">
+        <h3>Safety Overview</h3>
+        <div></div>
+      </header>
+      <main class="content admin-content">
+        <div class="table neumorphism" id="admin-table"></div>
+        <div class="stats">
+          <div class="stat-card neumorphism">
+            <strong id="stat-total">0</strong>
+            <span>Total Donations</span>
+          </div>
+          <div class="stat-card neumorphism">
+            <strong id="stat-approved">0</strong>
+            <span>Approved</span>
+          </div>
+          <div class="stat-card neumorphism">
+            <strong id="stat-expired">0</strong>
+            <span>Expired</span>
+          </div>
+          <div class="stat-card neumorphism">
+            <strong id="stat-safepct">0%</strong>
+            <span>Safe Deliveries</span>
+          </div>
+        </div>
+        <div class="chart-placeholder neumorphism">
+          <svg viewBox="0 0 100 30" class="pie">
+            <rect x="0" y="0" width="100" height="30" fill="var(--bg)"></rect>
+          </svg>
+        </div>
+      </main>
+      <nav class="bottom-nav neumorphism">
+        <button class="nav-btn active" data-icon="home" aria-label="Home">
+          <i data-lucide="home"></i>
+        </button>
+        <button class="nav-btn" data-icon="bell" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+        </button>
+        <button class="nav-btn" data-icon="user" aria-label="Profile">
+          <i data-lucide="user"></i>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Add Donation Modal -->
+    <div id="modal-add" class="modal">
+      <div class="modal-card glassmorphism">
+        <h4>Add Donation</h4>
+        <form class="form">
+          <input id="m-food" placeholder="Food Name (e.g., Rice and Curry)" required aria-label="Food name">
+          <input id="m-qty" placeholder="Quantity (e.g., 3 kg)" required aria-label="Quantity">
+          <select id="m-type" aria-label="Food type">
+            <option value="Cooked">Cooked</option>
+            <option value="Packaged">Packaged</option>
+            <option value="Dry">Dry</option>
+          </select>
+          <input id="m-loc" placeholder="Pickup Location" required aria-label="Pickup location">
+          <input id="m-exp" type="number" placeholder="Expiry time in hours (e.g., 2)" min="1" required aria-label="Expiry time in hours">
+          <input id="m-remarks" placeholder="Remarks (optional)" aria-label="Remarks">
+          <div class="modal-actions">
+            <button id="m-submit" class="btn primary neumorphism" type="submit">Submit</button>
+            <button id="m-cancel" class="btn outlined neumorphism" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Assign Volunteer Modal (NGO) -->
+    <div id="modal-assign" class="modal">
+      <div class="modal-card glassmorphism">
+        <h4>Assign Volunteer</h4>
+        <select id="assign-select" aria-label="Select volunteer">
+          <option value="Raj">Raj</option>
+          <option value="Meena">Meena</option>
+        </select>
+        <div class="modal-actions">
+          <button id="assign-confirm" class="btn primary neumorphism" type="button">Confirm</button>
+          <button id="assign-cancel" class="btn outlined neumorphism" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer-note">ZeroHunger IoT © 2025 — Prototype for Smart Food Redistribution System</footer>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
